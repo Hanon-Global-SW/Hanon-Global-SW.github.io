@@ -37,7 +37,7 @@ export function readHpi(buf) {
     name: m['Short-Name'],
     title: m['Long-Name'] || m['Short-Name'],
     version: m['Plugin-Version'],
-    requiredCore: m['Minimum-Jenkins-Version'],
+    requiredCore: m['Jenkins-Version'] || m['Minimum-Jenkins-Version'],
     url: m.Url,
     developers: m['Plugin-Developers'] ? m['Plugin-Developers'].split(',').map((d) => d.trim()) : [],
     dependencies: parseDependencies(m['Plugin-Dependencies']),

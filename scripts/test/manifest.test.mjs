@@ -24,6 +24,11 @@ test('readHpi extracts plugin metadata and dependencies', () => {
   ]);
 });
 
+test('readHpi reads the Jenkins-Version key written by the Jenkins plugin build', () => {
+  const meta = readHpi(makeHpi('Short-Name: foo\nPlugin-Version: 1.0\nJenkins-Version: 2.580.1\n'));
+  assert.equal(meta.requiredCore, '2.580.1');
+});
+
 test('readHpi without dependencies yields empty list', () => {
   const meta = readHpi(makeHpi('Short-Name: foo\nPlugin-Version: 1.0\n'));
   assert.deepEqual(meta.dependencies, []);
