@@ -1,0 +1,12 @@
+{
+  "name": "hanon-update-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/test/*.test.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3"
+  }
+}
