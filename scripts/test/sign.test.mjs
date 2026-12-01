@@ -19,6 +19,10 @@ test('canonicalize sorts keys at every level without whitespace', () => {
   assert.equal(canonicalize({ b: 1, a: { d: 2, c: [3, 'x'] } }), '{"a":{"c":[3,"x"],"d":2},"b":1}');
 });
 
+test('canonicalize omits undefined values like JSON.stringify does', () => {
+  assert.equal(canonicalize({ a: undefined, b: [{ n: 'x', v: undefined }] }), '{"b":[{"n":"x"}]}');
+});
+
 test('signUpdateCenter produces verifiable digests and signatures', () => {
   const { keyPem, certPem } = makeKeyAndCert();
   const body = { id: 'hanon', plugins: { foo: { version: '1.0' } } };
